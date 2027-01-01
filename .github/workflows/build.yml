@@ -61,6 +61,16 @@ jobs:
           cp /tmp/tinyasr/include/tinylid.h app/src/main/cpp/tinyasr/ || true
           ls -lh app/src/main/cpp/tinyasr/
 
+      - name: Download & bundle TinyASR models (en-fa + fa + Silero VAD)
+        shell: bash
+        run: |
+          mkdir -p app/src/main/assets/models
+          BASE="https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models"
+          curl -fL --retry 3 "$BASE/en-fa.tzf.gz" -o app/src/main/assets/models/en-fa.tzf.gz
+          curl -fL --retry 3 "$BASE/fa.tzf.gz" -o app/src/main/assets/models/fa.tzf.gz
+          curl -fL --retry 3 "$BASE/silero_vad.onnx.gz" -o app/src/main/assets/models/silero_vad.onnx.gz
+          ls -lh app/src/main/assets/models/
+
       - name: Setup Gradle 8.7
         uses: gradle/actions/setup-gradle@v4
         with:
